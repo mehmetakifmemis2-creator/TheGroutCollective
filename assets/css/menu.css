@@ -17,24 +17,32 @@
   outline-offset: 5px;
 }
 .gm-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
   height: 92px;
-  margin: 0 5%;
+  padding: 0 5%;
+  background: #080808;
   border-bottom: 1px solid var(--line);
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  gap: 8px;
 }
 .gm-logo {
   font-family: Georgia, serif;
   font-size: 42px;
   letter-spacing: -3px;
 }
-.gm-header > span {
+.gm-header-title {
+  grid-column: 2;
+  text-align: center;
   font-size: 9px;
   letter-spacing: 3px;
 }
-.gm-header > a:last-child {
+.gm-header > a:not(.gm-logo) {
+  justify-self: end;
+  text-align: right;
   font-size: 11px;
 }
 .gm-hero {
@@ -272,9 +280,6 @@
   }
 }
 @media (max-width: 850px) {
-  .gm-header > span {
-    display: none;
-  }
   .gm h1 {
     letter-spacing: -3px;
   }
@@ -295,7 +300,12 @@
     height: 76px;
   }
   .gm-logo {
-    font-size: 35px;
+    font-size: clamp(24px, 7vw, 35px);
+    letter-spacing: -0.07em;
+    white-space: nowrap;
+  }
+  .gm-header-title {
+    letter-spacing: 1px;
   }
   .gm-hero {
     padding: 36px 6% 30px;
