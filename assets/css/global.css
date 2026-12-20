@@ -446,6 +446,5 @@ html.page-transition-menu-entry::after {
 
 @keyframes menu-entry-viewport {
   0%, 25% { background-color: var(--transition-start-background); }
-  65% { background-color: var(--transition-end-background); }
-  100% { background-color: transparent; }
+  65%, 100% { background-color: var(--transition-end-background); }
 }
