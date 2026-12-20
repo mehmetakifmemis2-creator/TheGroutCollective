@@ -431,6 +431,7 @@ html.page-transition-menu-entry::after {
 @media (prefers-reduced-motion: no-preference) {
   html.page-transition-menu-entry {
     background: var(--transition-start-background);
+    animation: menu-entry-viewport 2s ease-in-out both;
   }
 
   html.page-transition-menu-entry > body {
@@ -441,4 +442,9 @@ html.page-transition-menu-entry::after {
 @keyframes menu-entry-show-content {
   from { visibility: hidden; }
   to { visibility: visible; }
+}
+
+@keyframes menu-entry-viewport {
+  0%, 25% { background-color: var(--transition-start-background); }
+  65%, 100% { background-color: var(--transition-end-background); }
 }
