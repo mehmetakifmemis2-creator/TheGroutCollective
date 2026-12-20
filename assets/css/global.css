@@ -421,3 +421,24 @@ html.page-transition-menu-entry::after {
     display: none;
   }
 }
+
+/* Keep the QR intro over the full visible viewport in mobile Safari. */
+html.page-transition-menu-entry::before,
+html.page-transition-menu-entry::after {
+  min-height: 100dvh;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.page-transition-menu-entry {
+    background: var(--transition-start-background);
+  }
+
+  html.page-transition-menu-entry > body {
+    animation: menu-entry-show-content 1300ms steps(1, end) both;
+  }
+}
+
+@keyframes menu-entry-show-content {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}
