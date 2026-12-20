@@ -256,6 +256,8 @@ html.page-transition-active {
   overflow: hidden;
 }
 
+html.page-transition-menu-entry::before,
+html.page-transition-menu-entry::after,
 html.page-transition-active::before,
 html.page-transition-active::after {
   content: "";
@@ -269,6 +271,7 @@ html.page-transition-active::before {
   background: var(--transition-end-background);
 }
 
+html.page-transition-menu-entry::after,
 html.page-transition-active::after {
   content: "the grout.";
   z-index: 9999;
@@ -386,5 +389,35 @@ html.page-transition-reveal::after {
   html.page-transition-reveal::after {
     animation-duration: 150ms;
     transform: none;
+  }
+}
+
+/* Dogrudan menu acilisinda marka ekranindan menuye gecis. */
+html.page-transition-menu-entry::before {
+  pointer-events: none;
+  animation: menu-entry-background 2s ease-in-out both;
+}
+
+html.page-transition-menu-entry::after {
+  pointer-events: none;
+  animation: menu-entry-logo 2s ease-in-out both;
+}
+
+@keyframes menu-entry-background {
+  0%, 25% { opacity: 1; background: var(--transition-start-background); }
+  65% { opacity: 1; background: var(--transition-end-background); }
+  100% { opacity: 0; background: var(--transition-end-background); }
+}
+
+@keyframes menu-entry-logo {
+  0%, 25% { opacity: 1; color: var(--transition-start-color); }
+  65% { opacity: 1; color: var(--transition-end-color); }
+  100% { opacity: 0; color: var(--transition-end-color); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.page-transition-menu-entry::before,
+  html.page-transition-menu-entry::after {
+    display: none;
   }
 }
